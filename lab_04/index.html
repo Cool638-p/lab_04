@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Картка: БЖ для ПК</title>
+<style>
+  :root{
+    /* Можеш міняти ці змінні під свій смак */
+    --card-bg: #f7f8fb;
+    --card-border: #d9deea;
+    --card-radius: 14px;
+    --text-main: #1f2843;
+    --text-muted: #5d6b8a;
+    --btn-edit-bg: #e6f0ff;
+    --btn-edit-text: #1a5cff;
+    --btn-del-bg: #ffe8e8;
+    --btn-del-text: #d7263d;
+    --btn-hover-shadow: 0 4px 10px rgba(0,0,0,.12);
+  }
+
+  body{ background:#eef1f6; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text-main); }
+
+  /* Контейнер компонента */
+  .product-card{
+    width: 100%;
+    max-width: 240px;                 /* ≤ 240px за вимогою */
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius); /* border-radius на власний розсуд */
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(20,27,60,.06);
+    margin: 24px auto;
+  }
+
+  /* Квадратне зображення, центроване */
+  .product-image{
+    aspect-ratio: 1 / 1;              /* робить блок квадратним */
+    width: 100%;
+    display: block;
+    background:#fff;
+    overflow: hidden;
+  }
+  .product-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;  /* centers the cropped area */
+    display: block;
+  }
+
+  /* Тіло картки */
+  .product-body{ padding: 12px 14px 8px; }
+
+  .product-title{
+    font-size: 15px;
+    font-weight: 700;                  /* виробник/модель жирним */
+    margin: 2px 0 8px;
+    text-align: center;
+  }
+
+  /* Властивості */
+  .props{
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin: 0 0 10px;
+  }
+  .props .row{ display:flex; justify-content:space-between; gap:10px; }
+  .props .label{ white-space:nowrap; }
+  .props .value{ color: var(--text-main); font-weight: 600; }
+
+  /* Кнопки */
+  .actions{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    padding: 10px 14px 14px;
+  }
+  .btn{
+    min-width: 72px;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .02s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+    user-select:none;
+  }
+  .btn:active{ transform: translateY(0); }     /* при кліку не «стрибає» */
+  .btn-edit{
+    background: var(--btn-edit-bg);
+    color: var(--btn-edit-text);
+    border-color: rgba(26,92,255,.2);
+  }
+  .btn-delete{
+    background: var(--btn-del-bg);
+    color: var(--btn-del-text);
+    border-color: rgba(215,38,61,.25);
+  }
+  .btn:hover{ box-shadow: var(--btn-hover-shadow); }
+</style>
+</head>
+<body>
+
+  <div class="product-card">
+    <!-- Зображення 1x1; заміни src на фото свого БЖ -->
+    <figure class="product-image">
+      <img src="https://artline.ua/storage/images/blogs/337/uk/1280_blogs_1743426011899519_0.webp" alt="Блок живлення для ПК" />
+    </figure>
+
+    <div class="product-body">
+      <div class="product-title">Corsair RM750x (2021)</div>
+
+      <div class="props">
+        <div class="row"><span class="label">Потужність, Вт</span><span class="value">750</span></div>
+        <div class="row"><span class="label">Модульні кабелі</span><span class="value">так</span></div>
+        <div class="row"><span class="label">Вентилятор, мм</span><span class="value">140</span></div>
+        <div class="row"><span class="label">ККД, %</span><span class="value">90+</span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-edit">Edit</button>
+      <button class="btn btn-delete">Delete</button>
+    </div>
+  </div>
+
+</body>
+</html>
